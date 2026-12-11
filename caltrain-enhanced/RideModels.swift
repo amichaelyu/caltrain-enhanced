@@ -90,14 +90,14 @@ struct RideStopEstimate: Identifiable {
     }
 
     /// How long a train stands at a platform when all we have is when it leaves.
-    private static let dwell: TimeInterval = 45
+    private static let dwell: TimeInterval = 60
 
     /// When a train pulls in given only its departure: a dwell before it, but never more
-    /// than a third of a short leg from the stop before, so the train still visibly moves.
+    /// than half the leg from the stop before, so the train still visibly moves.
     static func pullIn(before departure: Date, after previous: Date?) -> Date {
         guard let previous else { return departure }
         let leg = max(departure.timeIntervalSince(previous), 0)
-        return departure.addingTimeInterval(-min(dwell, leg / 3))
+        return departure.addingTimeInterval(-min(dwell, leg / 2))
     }
 }
 
